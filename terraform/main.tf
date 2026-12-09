@@ -150,6 +150,11 @@ resource "aws_eks_node_group" "workers" {
   subnet_ids      = aws_subnet.public[*].id
   instance_types  = ["t3.medium"]
 
+  launch_template {
+    id      = aws_launch_template.eks_nodes.id
+    version = aws_launch_template.eks_nodes.latest_version
+  }
+
   scaling_config {
     desired_size = 2
     max_size     = 3
@@ -180,3 +185,13 @@ output "vpc_id" {
   value = aws_vpc.shopops.id
 }
 
+
+resource "aws_launch_template" "eks_nodes" {
+  name_prefix = "shopops-eks-nodes-"
+
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+  }
+}
