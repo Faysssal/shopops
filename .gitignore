@@ -45,3 +45,5 @@ screenshots
 *.tfstate
 *.tfstate.*
 *.tfvars
+
+terraform/*.zip
